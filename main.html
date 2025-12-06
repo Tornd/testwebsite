@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Pfadi An- & Abmeldung</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: grid;
+            gap: 16px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .radio-group label {
+            font-weight: 400;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        @media (max-width: 640px) {
+            .row-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .required {
+            color: #d00;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        button {
+            border: none;
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #1b7f3b;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.05);
+        }
+
+        .btn-secondary:hover {
+            filter: brightness(0.98);
+        }
+
+        .message {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.success {
+            background: #e7f8ec;
+            border: 1px solid #8ad0a5;
+        }
+
+        .message.error {
+            background: #fbeaea;
+            border: 1px solid #f29b9b;
+        }
+
+        .list-wrapper {
+            margin-top: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #fafafa;
+        }
+
+        .badge {
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            display: inline-block;
+        }
+
+        .badge-anmeldung {
+            background: #dff5e7;
+            color: #13532a;
+        }
+
+        .badge-abmeldung {
+            background: #fde3e3;
+            color: #7b1b1b;
+        }
+
+        .no-entries {
+            color: #777;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Pfadi An- & Abmeldung</h1>
+    <div class="subtitle">
+        Melde dich hier für den nächsten Anlass an oder ab.
+    </div>
+
+    <!-- FORMULAR -->
+    <form id="pfadiForm">
+        <div class="row-2">
+            <div class="field-group">
+                <label for="event">Anlass <span class="required">*</span></label>
+                <select id="event" required>
+                    <option value="">Bitte wählen...</option>
+                    <option>Pfingstlager</option>
+                    <option>Sommerlager</option>
+                    <option>Herbstweekend</option>
+                    <option>Samstagsaktivität</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label for="group">Abteilung / Stufe</label>
+                <input type="text" id="group" placeholder="z.B. Pfadi XY, Wölfli, Pio">
+            </div>
+        </div>
+
+        <div class="row-2">
+            <div class="field-group">
+                <label for="name">Name des Kindes <span class="required">*</span></label>
+                <input type="text" id="name" required placeholder="Vor- und Nachname">
+            </div>
+
+            <div class="field-group">
+                <label for="parent">Kontaktperson (Eltern)</label>
+                <input type="text" id="parent" placeholder="Name der Eltern">
+            </div>
+        </div>
+
+        <div class="row-2">
+            <div class="field-group">
+                <label for="email">E-Mail <span class="required">*</span></label>
+                <input type="email" id="email" required placeholder="beispiel@domain.ch">
+            </div>
+
+            <div class="field-group">
+                <label for="phone">Telefon (optional)</label>
+                <input type="text" id="phone" placeholder="+41 ...">
+            </div>
+        </div>
+
+        <div class="field-group">
+            <label>Ich möchte mein Kind... <span class="required">*</span></label>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="status" value="anmeldung" required>
+                    anmelden
+                </label>
+                <label>
+                    <input type="radio" name="status" value="abmeldung">
+                    abmelden
+                </label>
+            </div>
+        </div>
+
+        <div class="field-group">
+            <label for="info">Bemerkungen (Allergien, Anreise, spezielle Infos)</label>
+            <textarea id="info" placeholder="Hier kannst du zusätzliche Informationen eintragen..."></textarea>
+        </div>
+
+        <div class="buttons">
+            <button type="button" class="btn-secondary" id="resetBtn">Zurücksetzen</button>
+            <button type="submit" class="btn-primary">Eintrag speichern</button>
+        </div>
+
+        <div id="formMessage" class="message"></div>
+    </form>
+
+    <!-- LISTE DER EINTRÄGE (lokal im Browser gespeichert) -->
+    <div class="list-wrapper">
+        <h2>Bisherige Einträge (auf diesem Gerät gespeichert)</h2>
+        <div id="noEntries" class="no-entries">
+            Noch keine An- oder Abmeldungen erfasst.
+        </div>
+        <table id="entriesTable" style="display:none;">
+            <thead>
+                <tr>
+                    <th>Datum</th>
+                    <th>Anlass</th>
+                    <th>Name</th>
+                    <th>Stufe</th>
+                    <th>Status</th>
+                    <th>E-Mail</th>
+                    <th>Bemerkungen</th>
+                </tr>
+            </thead>
+            <tbody id="entriesBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Einträge im LocalStorage-Schlüssel
+    const STORAGE_KEY = "pfadiAnmeldungen";
+
+    // Elemente holen
+    const form = document.getElementById("pfadiForm");
+    const formMessage = document.getElementById("formMessage");
+    const entriesTable = document.getElementById("entriesTable");
+    const entriesBody = document.getElementById("entriesBody");
+    const noEntries = document.getElementById("noEntries");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function loadEntries() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        let entries = [];
+        if (raw) {
+            try {
+                entries = JSON.parse(raw);
+            } catch (e) {
+                console.error("Fehler beim Lesen von LocalStorage", e);
+            }
+        }
+        renderEntries(entries);
+    }
+
+    function saveEntry(entry) {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        let entries = [];
+        if (raw) {
+            try {
+                entries = JSON.parse(raw);
+            } catch (e) {
+                console.error("Fehler beim Lesen von LocalStorage", e);
+            }
+        }
+        entries.unshift(entry); // neuesten oben
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        renderEntries(entries);
+    }
+
+    function renderEntries(entries) {
+        entriesBody.innerHTML = "";
+
+        if (!entries || entries.length === 0) {
+            entriesTable.style.display = "none";
+            noEntries.style.display = "block";
+            return;
+        }
+
+        noEntries.style.display = "none";
+        entriesTable.style.display = "table";
+
+        entries.forEach(entry => {
+            const tr = document.createElement("tr");
+
+            const statusBadge = document.createElement("span");
+            statusBadge.classList.add("badge");
+            if (entry.status === "anmeldung") {
+                statusBadge.classList.add("badge-anmeldung");
+                statusBadge.textContent = "angemeldet";
+            } else {
+                statusBadge.classList.add("badge-abmeldung");
+                statusBadge.textContent = "abgemeldet";
+            }
+
+            tr.innerHTML = `
+                <td>${entry.date}</td>
+                <td>${entry.event}</td>
+                <td>${entry.name}</td>
+                <td>${entry.group || "-"}</td>
+                <td></td>
+                <td>${entry.email}</td>
+                <td>${entry.info || "-"}</td>
+            `;
+
+            tr.children[4].appendChild(statusBadge);
+            entriesBody.appendChild(tr);
+        });
+    }
+
+    function showMessage(text, type) {
+        formMessage.textContent = text;
+        formMessage.className = "message " + (type === "error" ? "error" : "success");
+        formMessage.style.display = "block";
+        setTimeout(() => {
+            formMessage.style.display = "none";
+        }, 4000);
+    }
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const eventSelect = document.getElementById("event");
+        const groupInput = document.getElementById("group");
+        const nameInput = document.getElementById("name");
+        const parentInput = document.getElementById("parent");
+        const emailInput = document.getElementById("email");
+        const phoneInput = document.getElementById("phone");
+        const infoInput = document.getElementById("info");
+        const statusInput = document.querySelector("input[name='status']:checked");
+
+        if (!eventSelect.value || !nameInput.value || !emailInput.value || !statusInput) {
+            showMessage("Bitte fülle alle Pflichtfelder aus.", "error");
+            return;
+        }
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("de-CH", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        }) + " " + now.toLocaleTimeString("de-CH", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+        const entry = {
+            date: dateStr,
+            event: eventSelect.value,
+            group: groupInput.value.trim(),
+            name: nameInput.value.trim(),
+            parent: parentInput.value.trim(),
+            email: emailInput.value.trim(),
+            phone: phoneInput.value.trim(),
+            info: infoInput.value.trim(),
+            status: statusInput.value
+        };
+
+        saveEntry(entry);
+
+        form.reset();
+        showMessage("Deine An-/Abmeldung wurde lokal gespeichert (nur auf diesem Gerät).", "success");
+    });
+
+    resetBtn.addEventListener("click", function () {
+        form.reset();
+        showMessage("Formular zurückgesetzt.", "success");
+    });
+
+    // Beim Laden der Seite vorhandene Einträge anzeigen
+    loadEntries();
+</script>
+</body>
+</html>
